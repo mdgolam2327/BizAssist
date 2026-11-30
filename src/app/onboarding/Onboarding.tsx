@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, CircleHelp, Sparkles } from 'lucide-react';
 import { industries, commonModules } from '@/lib/industries';
 import { createBusiness } from './actions';
@@ -17,7 +18,7 @@ export default function Onboarding() {
   function submit() { setError(''); startTransition(async () => { const result = await createBusiness(form); if (result?.error) setError(result.error); }); }
   return <main className="onboard-bg min-h-screen px-4 py-7 sm:px-8 sm:py-10">
     <div className="mx-auto max-w-6xl">
-      <header className="mb-9 flex items-center justify-between"><a href="/" className="flex items-center gap-3 no-underline"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#168767] text-lg font-bold text-white">b</span><span className="font-display text-lg font-extrabold tracking-tight text-ink">bizassist<span className="font-medium text-[#168767]">.erp</span></span></a><span className="hidden items-center gap-2 text-sm text-slate-500 sm:flex"><CircleHelp size={17}/>Need a hand? <a className="font-semibold text-ink" href="mailto:support@bizassist.app">Contact support</a></span></header>
+      <header className="mb-9 flex items-center justify-between"><Link href="/" className="flex items-center gap-3 no-underline"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#168767] text-lg font-bold text-white">b</span><span className="font-display text-lg font-extrabold tracking-tight text-ink">BizAssist</span></Link><span className="hidden items-center gap-2 text-sm text-slate-500 sm:flex"><CircleHelp size={17}/>Need a hand? <a className="font-semibold text-ink" href="mailto:support@bizassist.app">Contact support</a></span></header>
       <div className="grid gap-8 lg:grid-cols-[250px_1fr] lg:gap-12">
         <aside className="lg:pt-8"><p className="mb-2 text-xs font-bold uppercase tracking-[.18em] text-[#168767]">Let’s get you set up</p><h1 className="font-display text-3xl font-extrabold leading-tight text-ink">Your business,<br/>in sync.</h1><p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">A few details help us shape a workspace around the way you work.</p>
           <div className="mt-8 hidden space-y-1 lg:block">{steps.map((label, i) => <div key={label} className={`flex items-center gap-3 rounded-xl px-3 py-3 ${step === i ? 'bg-white shadow-sm' : ''}`}><span className={`grid h-8 w-8 place-items-center rounded-full text-sm font-bold ${step > i ? 'bg-[#dff2e9] text-[#168767]' : step === i ? 'bg-[#168767] text-white' : 'bg-white/70 text-slate-400'}`}>{step > i ? <Check size={16}/> : `0${i+1}`}</span><span className={`text-sm ${step === i ? 'font-semibold text-ink' : 'text-slate-500'}`}>{label}</span></div>)}</div>
