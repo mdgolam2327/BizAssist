@@ -1,0 +1,1 @@
+export default function POSLoading(){return <div aria-label="Loading point of sale" className="grid animate-pulse gap-5 xl:grid-cols-[1fr_390px]"><div className="h-[520px] rounded-2xl bg-white"/><div className="h-[520px] rounded-2xl bg-white"/></div>}

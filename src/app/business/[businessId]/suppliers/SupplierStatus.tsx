@@ -1,0 +1,4 @@
+'use client';
+import {useState,useTransition} from 'react';
+import {toggleSupplierAction} from '../purchases/actions';
+export default function SupplierStatus({businessId,supplierId,active}:{businessId:string;supplierId:string;active:boolean}){const [busy,start]=useTransition();const [error,setError]=useState('');return <div><button type="button" disabled={busy} onClick={()=>{if(!confirm(`${active?'Deactivate':'Activate'} this supplier?`))return;start(async()=>{const r=await toggleSupplierAction(businessId,supplierId,!active);setError(r.error??'');if(!r.error)location.reload();});}} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold">{busy?'Saving…':active?'Deactivate':'Activate'}</button>{error&&<p role="alert" className="mt-2 text-xs text-amber-800">{error}</p>}</div>}

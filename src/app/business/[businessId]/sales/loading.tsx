@@ -1,0 +1,1 @@
+export default function SalesLoading(){return <div aria-label="Loading sales" className="space-y-4"><div className="h-8 w-56 animate-pulse rounded-lg bg-slate-200"/><div className="h-16 animate-pulse rounded-2xl bg-white"/><div className="h-72 animate-pulse rounded-2xl bg-white"/></div>}

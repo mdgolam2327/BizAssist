@@ -1,0 +1,1 @@
+export default function SuppliersLoading(){return <div aria-label="Loading suppliers" className="animate-pulse space-y-5"><div className="h-8 w-56 rounded-lg bg-slate-200"/><div className="h-12 rounded-xl bg-white"/><div className="h-72 rounded-2xl bg-white"/></div>}

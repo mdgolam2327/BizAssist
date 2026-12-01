@@ -4,6 +4,7 @@ import { Plus, Search } from 'lucide-react';
 import BusinessShell from '@/components/business/BusinessShell';
 import { getBusinessContext } from '@/lib/business-context';
 import { getIndustryExperience } from '@/lib/industry-experience';
+import { addProductImageUrls } from '@/lib/product-images';
 import InventoryDisplay, { type InventoryRow } from './InventoryDisplay';
 
 type Params=Record<string,string|string[]|undefined>;
@@ -34,7 +35,7 @@ export default async function InventoryPage({params,searchParams}:{params:Promis
     query.range((page-1)*pageSize,page*pageSize-1),
     supabase.from('product_categories').select('id,name').eq('business_id',businessId).order('name'),
   ]);
-  const rows=(products??[]) as InventoryRow[];const total=count??0;const pageCount=Math.max(1,Math.ceil(total/pageSize));const moduleError=error?.message.toLowerCase().includes('product_inventory');
+  const rows=await addProductImageUrls(supabase,(products??[]) as InventoryRow[]);const total=count??0;const pageCount=Math.max(1,Math.ceil(total/pageSize));const moduleError=error?.message.toLowerCase().includes('product_inventory');
   function pageHref(next:number){const params=new URLSearchParams();for(const [key,value]of Object.entries(filters)){const v=Array.isArray(value)?value[0]:value;if(v&&key!=='page')params.set(key,v);}params.set('page',String(next));return `?${params.toString()}`;}
   return <BusinessShell business={business} userEmail={user.email??''} businesses={businesses} enabledModules={enabledModules} role={role} active="inventory">
     <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-[#168767]">{experience.inventoryTitle}</p><h1 className="font-display m-0 text-3xl font-extrabold">{experience.productLabel}s</h1><p className="mb-0 mt-2 text-sm text-slate-500">Search, filter, and manage products for {business.name}.</p></div><Link href={`/business/${businessId}/inventory/new`} className="flex items-center gap-2 rounded-xl bg-[#168767] px-4 py-2.5 text-sm font-semibold text-white no-underline"><Plus size={16}/>Add {experience.productLabel.toLowerCase()}</Link></div>

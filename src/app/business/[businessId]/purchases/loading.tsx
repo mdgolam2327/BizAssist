@@ -1,0 +1,1 @@
+export default function PurchasesLoading(){return <div aria-label="Loading purchases" className="animate-pulse space-y-5"><div className="h-8 w-64 rounded-lg bg-slate-200"/><div className="h-12 rounded-xl bg-white"/><div className="h-64 rounded-2xl bg-white"/><div className="h-64 rounded-2xl bg-white"/></div>}
